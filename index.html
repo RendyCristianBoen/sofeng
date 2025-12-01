@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NFC Pay Enhanced - Mobile Banking with Advanced Security</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- System Status Indicator -->
+    <div id="systemStatus" class="system-status online">
+        <i class="fas fa-check-circle"></i>
+        <span>System Online</span>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen active">
+        <div class="mobile-container">
+            <div class="status-bar">
+                <div class="time" id="currentTime">9:41</div>
+                <div class="status-icons">
+                    <i class="fas fa-signal"></i>
+                    <i class="fas fa-wifi"></i>
+                    <i class="fas fa-battery-three-quarters"></i>
+                </div>
+            </div>
+
+            <div class="login-header">
+                <h1>Welcome Back</h1>
+                <p>Sign in to your enhanced NFC account</p>
+            </div>
+
+            <div class="login-form">
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="loginEmail" placeholder="Email address" class="form-input">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="loginPassword" placeholder="Password" class="form-input">
+                    <i class="fas fa-eye toggle-password"></i>
+                </div>
+                
+                <div class="form-options">
+                    <label class="checkbox">
+                        <input type="checkbox" id="rememberMe">
+                        <span class="checkmark"></span>
+                        Remember me
+                    </label>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+
+                <button class="btn btn-primary" id="loginBtn">Sign In</button>
+
+                <div class="social-login">
+                    <p>Or continue with</p>
+                    <div class="social-buttons">
+                        <div class="social-item google">
+                            <i class="fab fa-google"></i>
+                        </div>
+                        <div class="social-item facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </div>
+                        <div class="social-item apple">
+                            <i class="fab fa-apple"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="auth-switch">
+                    Don't have an account? <a href="#" id="showRegister">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Screen -->
+    <div id="registerScreen" class="screen">
+        <div class="mobile-container">
+            <div class="status-bar">
+                <div class="time">9:41</div>
+                <div class="status-icons">
+                    <i class="fas fa-signal"></i>
+                    <i class="fas fa-wifi"></i>
+                    <i class="fas fa-battery-three-quarters"></i>
+                </div>
+            </div>
+
+            <div class="login-header">
+                <h1>Create Account</h1>
+                <p>Join enhanced NFC banking</p>
+            </div>
+
+            <div class="login-form">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="registerName" placeholder="Full name" class="form-input">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="registerEmail" placeholder="Email address" class="form-input">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="registerPassword" placeholder="Password" class="form-input">
+                    <i class="fas fa-eye toggle-password"></i>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="registerConfirmPassword" placeholder="Confirm password" class="form-input">
+                    <i class="fas fa-eye toggle-password"></i>
+                </div>
+
+                <div class="security-notice">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Enhanced security with device fingerprinting</span>
+                </div>
+
+                <label class="checkbox terms">
+                    <input type="checkbox" id="acceptTerms">
+                    <span class="checkmark"></span>
+                    I agree to the <a href="#" class="terms-link">Terms & Conditions</a>
+                </label>
+
+                <button class="btn btn-primary" id="registerBtn">Create Account</button>
+
+                <div class="auth-switch">
+                    Already have an account? <a href="#" id="showLogin">Sign In</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- Main App Screen -->
+<div id="mainAppScreen" class="screen">
+    <div class="mobile-container">
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div class="time">9:41</div>
+            <div class="status-icons">
+                <i class="fas fa-signal"></i>
+                <i class="fas fa-wifi"></i>
+                <i class="fas fa-battery-three-quarters"></i>
+            </div>
+        </div>
+
+        <!-- Scrollable Content -->
+        <div class="main-app-content">
+            
+            <!-- Compact Header -->
+            <div class="compact-header">
+                <div class="header-brand">
+                    <h1>NFC Pay</h1>
+                    <span class="security-badge">ENHANCED</span>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-icon" id="analyticsBtn">
+                        <i class="fas fa-chart-bar"></i>
+                    </button>
+                    <button class="btn-icon" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                    <div class="avatar" id="userAvatar">JS</div>
+                </div>
+            </div>
+
+            <!-- System Status Compact -->
+            <div class="compact-status-card">
+                <div class="compact-status-header">
+                    <div class="compact-status-title">
+                        <i class="fas fa-heartbeat"></i>
+                        System Status
+                    </div>
+                    <div class="last-updated" style="font-size: 10px; opacity: 0.7;">Just now</div>
+                </div>
+                <div class="compact-status-grid">
+                    <div class="compact-status-item">
+                        <div class="compact-status-label">DATABASE</div>
+                        <div class="compact-status-value">
+                            <span class="status-indicator online"></span>
+                            <span>Connected</span>
+                        </div>
+                    </div>
+                    <div class="compact-status-item">
+                        <div class="compact-status-label">NOTIFICATIONS</div>
+                        <div class="compact-status-value">
+                            <span class="status-indicator online"></span>
+                            <span>Online</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Promo Banner Compact -->
+            <div class="compact-promo-banner">
+                <div class="compact-promo-content">
+                    <div class="compact-promo-badge">WEEKEND SPECIAL</div>
+                    <h3>Weekend Special 15%</h3>
+                    <p>Get 15% cashback on all NFC top-ups this weekend</p>
+                </div>
+                <i class="fas fa-gift compact-promo-icon"></i>
+            </div>
+
+            <!-- Balance Card Compact -->
+            <div class="compact-balance-card">
+                <div class="balance-label">Total Balance</div>
+                <div class="balance-amount" id="balanceAmount">Rp0</div>
+                <div class="balance-actions">
+                    <button class="btn-action-compact" id="topupBtn">
+                        <i class="fas fa-plus"></i>
+                        <span>Top-Up NFC</span>
+                    </button>
+                    <button class="btn-action-compact" id="loyaltyBtn">
+                        <i class="fas fa-gift"></i>
+                        <span>Loyalty</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loyalty Card Compact -->
+            <div class="compact-loyalty-card">
+                <div class="compact-loyalty-info">
+                    <i class="fas fa-star"></i>
+                    <div class="compact-loyalty-details">
+                        <div class="loyalty-label">Loyalty Points</div>
+                        <div class="loyalty-points" id="loyaltyPoints">0 Points</div>
+                    </div>
+                </div>
+                <button class="btn-redeem-compact" id="redeemBtn">Redeem</button>
+            </div>
+
+            <!-- Quick Actions Compact -->
+            <div class="compact-quick-actions">
+                <div class="section-header-compact">
+                    <h2>Quick Actions</h2>
+                    <a href="#" class="see-all-link-compact">See All</a>
+                </div>
+                <div class="quick-actions-grid">
+                    <div class="action-item-compact" id="promoAction">
+                        <div class="action-icon-compact action-promo">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <span>Promo</span>
+                    </div>
+                    <div class="action-item-compact" id="scanQRBtn">
+                        <div class="action-icon-compact action-scan">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+                        <span>Scan</span>
+                    </div>
+                    <div class="action-item-compact" id="sendMoneyBtn">
+                        <div class="action-icon-compact action-send">
+                            <i class="fas fa-paper-plane"></i>
+                        </div>
+                        <span>Send</span>
+                    </div>
+                    <div class="action-item-compact" id="requestMoneyBtn">
+                        <div class="action-icon-compact action-request">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <span>Request</span>
+                    </div>
+                    <div class="action-item-compact" id="paymentLinkAction">
+                        <div class="action-icon-compact action-link">
+                            <i class="fas fa-link"></i>
+                        </div>
+                        <span>Link</span>
+                    </div>
+                    <div class="action-item-compact" id="splitBillAction">
+                        <div class="action-icon-compact action-split">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <span>Split</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notifications Section -->
+            <div class="notifications-section-compact" id="notificationsSection" style="display: none;">
+                <div class="section-header-compact">
+                    <h2>Notifications</h2>
+                    <button class="btn-clear-all" id="clearAllNotifications">Clear All</button>
+                </div>
+                <div class="notifications-list-compact" id="notificationsList">
+                    <!-- Notifications will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Recent Contacts (Quick Send) -->
+            <div class="recent-contacts-compact">
+                <div class="section-header-compact">
+                    <h2>Recent Contacts</h2>
+                    <a href="#" class="see-all-link-compact">See All</a>
+                </div>
+                <div class="contacts-scroll">
+                    <div class="contact-item" data-contact="john@example.com">
+                        <div class="contact-avatar">JS</div>
+                        <span class="contact-name">John</span>
+                    </div>
+                    <div class="contact-item" data-contact="jane@example.com">
+                        <div class="contact-avatar">JD</div>
+                        <span class="contact-name">Jane</span>
+                    </div>
+                    <div class="contact-item" data-contact="add">
+                        <div class="contact-avatar add-contact">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <span class="contact-name">Add</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="compact-transactions">
+                <div class="section-header-compact">
+                    <h2>Recent Transactions</h2>
+                    <a href="#" class="see-all-link-compact" id="seeAllTransactions">See All</a>
+                </div>
+                <div class="transaction-filters-compact">
+                    <div class="search-wrapper">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="searchTransactions" placeholder="Search transactions..." class="search-input">
+                    </div>
+                    <select id="filterCategory" class="filter-select">
+                        <option value="">All Categories</option>
+                        <option value="topup">Top-Up</option>
+                        <option value="shopping">Shopping</option>
+                        <option value="food">Food</option>
+                        <option value="transport">Transport</option>
+                        <option value="entertainment">Entertainment</option>
+                    </select>
+                </div>
+                <div class="transactions-list-compact" id="transactionsList">
+                    <!-- Transactions will be loaded here -->
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Navigation Compact -->
+        <div class="bottom-nav-compact">
+            <div class="nav-item-compact active" data-page="home">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </div>
+            <div class="nav-item-compact" data-page="stats">
+                <i class="fas fa-chart-pie"></i>
+                <span>Stats</span>
+            </div>
+            <div class="nav-item-compact nav-central-compact" data-page="add">
+                <div class="nav-central-icon-compact">
+                    <i class="fas fa-plus"></i>
+                </div>
+            </div>
+            <div class="nav-item-compact" data-page="cards">
+                <i class="fas fa-credit-card"></i>
+                <span>Cards</span>
+            </div>
+            <div class="nav-item-compact" data-page="settings">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Stats Screen -->
+<div id="statsScreen" class="screen">
+    <div class="mobile-container">
+        <div class="status-bar">
+            <div class="time">9:41</div>
+            <div class="status-icons">
+                <i class="fas fa-signal"></i>
+                <i class="fas fa-wifi"></i>
+                <i class="fas fa-battery-three-quarters"></i>
+            </div>
+        </div>
+
+        <div class="main-app-content">
+            <div class="compact-header">
+                <div class="header-brand">
+                    <h1>Statistics</h1>
+                </div>
+                <button class="btn-icon" id="backToHome">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+            </div>
+
+            <div class="stats-content" id="statsContent">
+                <!-- Stats will be loaded here -->
+            </div>
+        </div>
+
+        <div class="bottom-nav-compact">
+            <div class="nav-item-compact" data-page="home">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </div>
+            <div class="nav-item-compact active" data-page="stats">
+                <i class="fas fa-chart-pie"></i>
+                <span>Stats</span>
+            </div>
+            <div class="nav-item-compact nav-central-compact" data-page="add">
+                <div class="nav-central-icon-compact">
+                    <i class="fas fa-plus"></i>
+                </div>
+            </div>
+            <div class="nav-item-compact" data-page="cards">
+                <i class="fas fa-credit-card"></i>
+                <span>Cards</span>
+            </div>
+            <div class="nav-item-compact" data-page="settings">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Cards Screen -->
+<div id="cardsScreen" class="screen">
+    <div class="mobile-container">
+        <div class="status-bar">
+            <div class="time">9:41</div>
+            <div class="status-icons">
+                <i class="fas fa-signal"></i>
+                <i class="fas fa-wifi"></i>
+                <i class="fas fa-battery-three-quarters"></i>
+            </div>
+        </div>
+
+        <div class="main-app-content">
+            <div class="compact-header">
+                <div class="header-brand">
+                    <h1>My Cards</h1>
+                </div>
+                <button class="btn-icon" id="addCardBtn">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+
+            <div class="cards-content" id="cardsContent">
+                <!-- Cards will be loaded here -->
+            </div>
+        </div>
+
+        <div class="bottom-nav-compact">
+            <div class="nav-item-compact" data-page="home">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </div>
+            <div class="nav-item-compact" data-page="stats">
+                <i class="fas fa-chart-pie"></i>
+                <span>Stats</span>
+            </div>
+            <div class="nav-item-compact nav-central-compact" data-page="add">
+                <div class="nav-central-icon-compact">
+                    <i class="fas fa-plus"></i>
+                </div>
+            </div>
+            <div class="nav-item-compact active" data-page="cards">
+                <i class="fas fa-credit-card"></i>
+                <span>Cards</span>
+            </div>
+            <div class="nav-item-compact" data-page="settings">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Settings Screen -->
+<div id="settingsScreen" class="screen">
+    <div class="mobile-container">
+        <div class="status-bar">
+            <div class="time">9:41</div>
+            <div class="status-icons">
+                <i class="fas fa-signal"></i>
+                <i class="fas fa-wifi"></i>
+                <i class="fas fa-battery-three-quarters"></i>
+            </div>
+        </div>
+
+        <div class="main-app-content">
+            <div class="compact-header">
+                <div class="header-brand">
+                    <h1>Settings</h1>
+                </div>
+            </div>
+
+            <div class="settings-content" id="settingsContent">
+                <!-- Settings will be loaded here -->
+            </div>
+        </div>
+
+        <div class="bottom-nav-compact">
+            <div class="nav-item-compact" data-page="home">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </div>
+            <div class="nav-item-compact" data-page="stats">
+                <i class="fas fa-chart-pie"></i>
+                <span>Stats</span>
+            </div>
+            <div class="nav-item-compact nav-central-compact" data-page="add">
+                <div class="nav-central-icon-compact">
+                    <i class="fas fa-plus"></i>
+                </div>
+            </div>
+            <div class="nav-item-compact" data-page="cards">
+                <i class="fas fa-credit-card"></i>
+                <span>Cards</span>
+            </div>
+            <div class="nav-item-compact active" data-page="settings">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Enhanced Top-Up Modal -->
+    <div id="topupModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Enhanced NFC Top-Up</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="nfc-countdown" id="nfcCountdown"></div>
+                
+                <div class="security-notice">
+                    <i class="fas fa-shield-check"></i>
+                    <span>Real-time fraud detection active</span>
+                </div>
+                
+                <div class="input-group">
+                    <label>Amount (Rp20.000 - Rp1.000.000, kelipatan Rp10.000)</label>
+                    <input type="number" id="topupAmount" placeholder="Enter amount" class="form-input" min="20000" max="1000000" step="10000">
+                    <div class="input-hint">Min: Rp20.000, Max: Rp1.000.000, Kelipatan: Rp10.000</div>
+                </div>
+                
+                <div class="promo-section">
+                    <label>Apply Promo Code (Optional)</label>
+                    <select id="promoSelect" class="form-input">
+                        <option value="">Select Promo</option>
+                    </select>
+                </div>
+                
+                <div class="topup-summary" id="topupSummary">
+                    <div class="summary-item">
+                        <span>Top-Up Amount:</span>
+                        <span id="summaryAmount">Rp0</span>
+                    </div>
+                    <div class="summary-item" id="cashbackItem" style="display: none;">
+                        <span>Cashback:</span>
+                        <span id="summaryCashback" class="amount-positive">+Rp0</span>
+                    </div>
+                    <div class="summary-item" id="newUserItem" style="display: none;">
+                        <span>New User Bonus:</span>
+                        <span id="summaryNewUser" class="amount-positive">+Rp0</span>
+                    </div>
+                    <div class="summary-total">
+                        <span>Total Added:</span>
+                        <span id="summaryTotal">Rp0</span>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary btn-block" id="confirmTopup">Confirm Top-Up</button>
+                <div class="nfc-instructions" id="nfcInstructions" style="display: none;">
+                    <p><i class="fas fa-info-circle"></i> Tap your NFC card to complete the transaction</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analytics Modal -->
+    <div id="analyticsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Transaction Analytics</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="analyticsContent">
+                    <!-- Analytics content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fraud Alerts Modal -->
+    <div id="fraudAlertsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Security Alerts</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="fraudAlertsContent">
+                    <!-- Fraud alerts will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Existing Modals (Promo, Redeem) -->
+    <div id="promoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Available Promotions</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="promo-list" id="promoList">
+                    <!-- Promos will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="redeemModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Redeem Loyalty Points</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="loyalty-info-card">
+                    <div class="loyalty-stats">
+                        <div class="stat">
+                            <span>Available Points</span>
+                            <strong id="availablePoints">150</strong>
+                        </div>
+                        <div class="stat">
+                            <span>Conversion Rate</span>
+                            <strong>100 pts = Rp5.000</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Points to Redeem (min 100)</label>
+                    <input type="number" id="redeemPoints" placeholder="Enter points" class="form-input" min="100">
+                </div>
+                <div class="redeem-summary">
+                    <div class="summary-item">
+                        <span>Bonus Amount:</span>
+                        <span id="redeemBonus" class="amount-positive">+Rp0</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-block" id="confirmRedeem">Redeem Points</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scan QR Modal -->
+    <div id="scanQRModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Scan QR Code</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="qr-scanner-container">
+                    <div class="qr-scanner-placeholder">
+                        <i class="fas fa-qrcode"></i>
+                        <p>Point your camera at the QR code</p>
+                    </div>
+                    <div class="qr-input-fallback">
+                        <div class="input-group">
+                            <label>Or enter QR code manually</label>
+                            <input type="text" id="qrCodeInput" placeholder="Enter QR code" class="form-input">
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-block" id="processQRCode">Process QR Code</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Send Money Modal -->
+    <div id="sendMoneyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Send Money</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="sendToEmail" placeholder="Recipient email or phone" class="form-input">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <input type="number" id="sendAmount" placeholder="Amount" class="form-input" min="10000" step="1000">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-comment"></i>
+                    <input type="text" id="sendNote" placeholder="Note (optional)" class="form-input">
+                </div>
+                <div class="send-summary">
+                    <div class="summary-item">
+                        <span>Amount:</span>
+                        <span id="sendSummaryAmount">Rp0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Fee:</span>
+                        <span id="sendFee">Rp0</span>
+                    </div>
+                    <div class="summary-total">
+                        <span>Total:</span>
+                        <span id="sendTotal">Rp0</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-block" id="confirmSend">Send Money</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Request Money Modal -->
+    <div id="requestMoneyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Request Money</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="requestFromEmail" placeholder="From email or phone" class="form-input">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <input type="number" id="requestAmount" placeholder="Amount" class="form-input" min="10000" step="1000">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-comment"></i>
+                    <input type="text" id="requestNote" placeholder="Note (optional)" class="form-input">
+                </div>
+                <button class="btn btn-primary btn-block" id="confirmRequest">Send Request</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Card Modal -->
+    <div id="addCardModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add NFC Card</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <i class="fas fa-credit-card"></i>
+                    <input type="text" id="cardName" placeholder="Card Name" class="form-input">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-hashtag"></i>
+                    <input type="text" id="cardNumber" placeholder="Card Number (optional)" class="form-input">
+                </div>
+                <div class="security-notice">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Your card will be securely linked to your account</span>
+                </div>
+                <button class="btn btn-primary btn-block" id="confirmAddCard">Add Card</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Biometric Auth Modal -->
+    <div id="biometricModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Biometric Authentication</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="biometric-icon-container">
+                    <div class="biometric-icon">
+                        <i class="fas fa-fingerprint"></i>
+                    </div>
+                    <p>Use your fingerprint or face to confirm</p>
+                </div>
+                <button class="btn btn-primary btn-block" id="confirmBiometric">Authenticate</button>
+                <button class="btn btn-secondary btn-block" id="usePassword">Use Password Instead</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Transactions Modal -->
+    <div id="exportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Export Transactions</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label>Date Range</label>
+                    <select id="exportDateRange" class="form-input">
+                        <option value="week">Last 7 Days</option>
+                        <option value="month">Last 30 Days</option>
+                        <option value="3months">Last 3 Months</option>
+                        <option value="year">Last Year</option>
+                        <option value="all">All Time</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Export Format</label>
+                    <div class="export-options">
+                        <button class="btn-export-option" data-format="pdf">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>PDF</span>
+                        </button>
+                        <button class="btn-export-option" data-format="csv">
+                            <i class="fas fa-file-csv"></i>
+                            <span>CSV</span>
+                        </button>
+                        <button class="btn-export-option" data-format="excel">
+                            <i class="fas fa-file-excel"></i>
+                            <span>Excel</span>
+                        </button>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-block" id="confirmExport">Export</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Budget Tracking Modal -->
+    <div id="budgetModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Budget Management</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="budget-summary">
+                    <div class="budget-item">
+                        <span>Monthly Budget</span>
+                        <strong id="monthlyBudget">Rp5.000.000</strong>
+                    </div>
+                    <div class="budget-item">
+                        <span>Spent This Month</span>
+                        <strong id="spentThisMonth" class="amount-negative">Rp2.500.000</strong>
+                    </div>
+                    <div class="budget-item">
+                        <span>Remaining</span>
+                        <strong id="remainingBudget" class="amount-positive">Rp2.500.000</strong>
+                    </div>
+                    <div class="budget-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="budgetProgress" style="width: 50%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Set Monthly Budget</label>
+                    <input type="number" id="setBudgetAmount" placeholder="Enter amount" class="form-input" min="100000">
+                </div>
+                <button class="btn btn-primary btn-block" id="saveBudget">Save Budget</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Split Bill Modal -->
+    <div id="splitBillModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Split Bill</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <input type="number" id="splitTotalAmount" placeholder="Total Amount" class="form-input" min="10000">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-users"></i>
+                    <input type="number" id="splitPeople" placeholder="Number of People" class="form-input" min="2" max="10">
+                </div>
+                <div class="split-summary" id="splitSummary" style="display: none;">
+                    <div class="summary-item">
+                        <span>Per Person:</span>
+                        <span id="splitPerPerson">Rp0</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-block" id="confirmSplit">Split Bill</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Link Modal -->
+    <div id="paymentLinkModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create Payment Link</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <input type="number" id="linkAmount" placeholder="Amount" class="form-input" min="10000">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-comment"></i>
+                    <input type="text" id="linkDescription" placeholder="Description" class="form-input">
+                </div>
+                <div class="payment-link-result" id="paymentLinkResult" style="display: none;">
+                    <div class="input-group">
+                        <label>Payment Link</label>
+                        <div class="link-copy-container">
+                            <input type="text" id="generatedLink" class="form-input" readonly>
+                            <button class="btn-copy-link" id="copyLinkBtn">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="share-options">
+                        <button class="btn-share" data-platform="whatsapp">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </button>
+                        <button class="btn-share" data-platform="email">
+                            <i class="fas fa-envelope"></i> Email
+                        </button>
+                        <button class="btn-share" data-platform="sms">
+                            <i class="fas fa-sms"></i> SMS
+                        </button>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-block" id="generateLink">Generate Link</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transaction Receipt Modal -->
+    <div id="receiptModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Transaction Receipt</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="receipt-content" id="receiptContent">
+                    <!-- Receipt will be generated here -->
+                </div>
+                <div class="receipt-actions">
+                    <button class="btn btn-primary btn-block" id="downloadReceipt">
+                        <i class="fas fa-download"></i> Download PDF
+                    </button>
+                    <button class="btn btn-secondary btn-block" id="shareReceipt">
+                        <i class="fas fa-share"></i> Share Receipt
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Center Modal -->
+    <div id="helpModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Help & Support</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="help-categories">
+                    <div class="help-item" data-topic="nfc">
+                        <i class="fas fa-mobile-alt"></i>
+                        <div>
+                            <strong>NFC Top-up</strong>
+                            <small>How to top-up using NFC</small>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="help-item" data-topic="transactions">
+                        <i class="fas fa-exchange-alt"></i>
+                        <div>
+                            <strong>Transactions</strong>
+                            <small>View and manage transactions</small>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="help-item" data-topic="security">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <strong>Security</strong>
+                            <small>Account security and privacy</small>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <div class="help-item" data-topic="promo">
+                        <i class="fas fa-gift"></i>
+                        <div>
+                            <strong>Promotions</strong>
+                            <small>Promo codes and cashback</small>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+                <div class="contact-support">
+                    <button class="btn btn-primary btn-block" id="contactSupportBtn">
+                        <i class="fas fa-headset"></i> Contact Support
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Change Password</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="currentPassword" placeholder="Current Password" class="form-input">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="newPassword" placeholder="New Password" class="form-input">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="confirmNewPassword" placeholder="Confirm New Password" class="form-input">
+                </div>
+                <div class="password-requirements">
+                    <small>Password must be at least 8 characters with numbers and letters</small>
+                </div>
+                <button class="btn btn-primary btn-block" id="confirmChangePassword">Change Password</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Savings Goals Modal -->
+    <div id="savingsGoalsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Savings Goals</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="savings-goals-list" id="savingsGoalsList">
+                    <!-- Goals will be loaded here -->
+                </div>
+                <button class="btn btn-primary btn-block" id="addSavingsGoal">
+                    <i class="fas fa-plus"></i> Add New Goal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Referral Modal -->
+    <div id="referralModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Referral Program</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="referral-info">
+                    <div class="referral-stats">
+                        <div class="stat-item">
+                            <span>Total Referrals</span>
+                            <strong id="totalReferrals">0</strong>
+                        </div>
+                        <div class="stat-item">
+                            <span>Earned Bonus</span>
+                            <strong id="referralBonus" class="amount-positive">Rp0</strong>
+                        </div>
+                    </div>
+                    <div class="referral-code-container">
+                        <label>Your Referral Code</label>
+                        <div class="referral-code-display">
+                            <span id="referralCode">NFC2024-ABC123</span>
+                            <button class="btn-copy" id="copyReferralCode">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="referral-benefits">
+                        <h4>Benefits</h4>
+                        <ul>
+                            <li>Get Rp50.000 for each successful referral</li>
+                            <li>Your friend gets Rp25.000 welcome bonus</li>
+                            <li>Unlimited referrals</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="share-referral">
+                    <button class="btn btn-primary btn-block" id="shareReferralBtn">
+                        <i class="fas fa-share"></i> Share Referral Code
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

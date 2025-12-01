@@ -1,0 +1,31 @@
+{
+  "name": "nfc-mobile-app-enhanced",
+  "version": "2.0.0",
+  "description": "Enhanced NFC Mobile App with Fraud Detection, Retry Mechanism & Analytics",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "setup": "node setup.js"
+  },
+  "keywords": [
+    "nfc",
+    "mobile",
+    "fraud-detection",
+    "circuit-breaker",
+    "analytics"
+  ],
+  "author": "NFC Pay Team",
+  "license": "MIT",
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "body-parser": "^1.20.3",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "mysql2": "^3.15.3",
+    "uuid": "^13.0.0"
+  }
+}
